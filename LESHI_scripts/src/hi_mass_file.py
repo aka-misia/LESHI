@@ -205,10 +205,10 @@ def measure_hi_mass(source_data_table_input):
         MHI_mass_error = total_flux_error/total_flux/np.log(10)
         SNR = total_flux/total_flux_error
 
-        source_data_table['log_MHI'].values[source], source_data_table['log_MHI_error'].values[source] = MHI_mass, MHI_mass_error
-        source_data_table['flux_Jy_Hz'].values[source], source_data_table['flux_Jy_Hz_error'].values[source] = total_flux_Jy_Hz, total_flux_Jy_Hz_error
-        source_data_table['3D_SNR'].values[source] = SNR
-        source_data_table['D_lumin'].values[source] = D_lumin
+        source_data_table.iloc[source,source_data_table.columns.get_loc("log_MHI")], source_data_table.iloc[source,source_data_table.columns.get_loc("log_MHI_error")] = MHI_mass, MHI_mass_error
+        source_data_table.iloc[source,source_data_table.columns.get_loc("flux_Jy_Hz")], source_data_table.iloc[source,source_data_table.columns.get_loc("flux_Jy_Hz_error")] = total_flux_Jy_Hz, total_flux_Jy_Hz_error
+        source_data_table.iloc[source,source_data_table.columns.get_loc("3D_SNR")] = SNR
+        source_data_table.iloc[source,source_data_table.columns.get_loc("D_lumin")] = D_lumin
         
     return source_data_table
 
